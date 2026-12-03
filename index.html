@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find My Visa — Redesign concept · Issa Compass</title>
+<meta name="description" content="A redesign concept of Issa Compass's Find My Visa flow: accurate, plain-language visa matching for every passport and starting point.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-go="home" aria-label="Issa Compass home">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.8 9.2 14.4 14.4 9.2 16.8 11.6 11.6z" fill="currentColor"/></svg>
+    <span><b>Issa</b> Compass</span>
+  </a>
+  <span class="crumb" id="crumb">Find my visa</span>
+  <div class="topbar-right">
+    <button class="btn-ghost sm" data-advisor>Talk to an advisor</button>
+    <a class="tb-close" href="https://www.issacompass.com/" aria-label="Close Find My Visa and go to the Issa Compass home page" title="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<div class="demo" id="demo">
+  <button class="demo-toggle" id="demoToggle" aria-expanded="false">Prototype: try a scenario</button>
+  <div class="demo-menu" id="demoMenu" hidden>
+    <p class="demo-note">Pre-filled stories for reviewers. Each one fills the text box so you can follow the full flow.</p>
+    <button data-scenario="priya"><b>Priya</b> · in Thailand on a dependent visa, wants to work for a Thai company</button>
+    <button data-scenario="remote"><b>Arjun</b> · Indian freelancer in Mumbai, wants to live in Thailand a year</button>
+    <button data-scenario="paris"><b>Out of scope</b> · "I work remotely and want to live in Paris"</button>
+    <button data-scenario="retire"><b>Margaret</b> · 62, British, wants to retire to Chiang Mai</button>
+    <button data-scenario="reset">Start over</button>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></aside>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
