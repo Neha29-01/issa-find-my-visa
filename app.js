@@ -795,9 +795,8 @@
     paris:'I work remotely and want to live in Paris long term.',
     retire:'I’m 62, British, retired, and want to spend most of the year in Chiang Mai.'
   };
-  const toggle = document.getElementById('demoToggle'), menu = document.getElementById('demoMenu');
-  toggle.addEventListener('click', () => { menu.hidden = !menu.hidden; toggle.setAttribute('aria-expanded', String(!menu.hidden)); });
-  function runScenario(k) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); const cur = S.facts.currency; S = blank(); S.facts.currency = cur; if (k === 'reset') { go('home'); return; } S.text = SC[k]; go('describe'); }
+  /* No on-screen selector: scenarios open only from links, e.g. #describe?scenario=priya */
+  function runScenario(k) { const cur = S.facts.currency; S = blank(); S.facts.currency = cur; if (k === 'reset') { go('home'); return; } S.text = SC[k]; go('describe'); }
 
   /* Deep links for screenshots: #describe, #result?scenario=priya etc. */
   function fromHash() {
@@ -809,7 +808,6 @@
     if (params.get('goal')) S.exploreGoal = params.get('goal');
     if (params.get('visa')) { S.knownVisa = params.get('visa'); S.visaKey = params.get('visa'); }
     if (params.get('cur')) S.facts.currency = params.get('cur');
-    if (params.get('clean')) document.getElementById('demo').hidden = true;
     S.view = view || 'home'; render();
   }
   fromHash();
